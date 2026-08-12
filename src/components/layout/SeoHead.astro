@@ -1,0 +1,17 @@
+---
+import { SITE_IMAGES } from "../../lib/images";
+interface Props { title: string; description: string; image?: string; noindex?: boolean; }
+const { title, description, image = SITE_IMAGES.homeHero.src, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
+const socialImage = new URL(image, Astro.site ?? Astro.url.origin).toString();
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex,nofollow" />}
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={socialImage} />
+<meta name="twitter:card" content="summary_large_image" />

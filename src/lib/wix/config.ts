@@ -1,0 +1,3 @@
+export const CONTACT_FORM_ID = "ef70c223-ff89-4a90-a784-9de20cc87b69";
+
+export const BOOKING_CONFIRMATION_FORM_ID = "23843eca-a00a-4128-b3cd-b6c192309f66";
